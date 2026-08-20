@@ -1,0 +1,25 @@
+{
+  "users": [
+    {
+      "name": "aditya",
+      "email": "aditya123@gmail.com",
+      "password": "123456"
+    },
+    {
+      "name": "Aditya",
+      "email": "aditya1234@gmail.com",
+      "password": "123456"
+    }
+  ],
+  "vaultProfiles": [
+    {
+      "id": "self",
+      "name": "You",
+      "role": "Primary Traveler",
+      "img": "👨",
+      "readiness": "100%"
+    }
+  ],
+  "vaultDocs": [],
+  "communityPosts": []
+}

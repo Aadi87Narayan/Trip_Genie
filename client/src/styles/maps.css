@@ -1,0 +1,332 @@
+/* ── Maps Page — Cyber Dark (matches reference image 1) ── */
+.maps-layout {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: #060a1a;
+  color: #fff;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  padding-top: 64px;
+  box-sizing: border-box;
+}
+
+/* Sidebar glassmorphism panel */
+.glass {
+  background: rgba(8, 15, 35, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 200, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 4px 0 32px rgba(0,0,0,0.6);
+}
+
+.maps-sidebar {
+  width: 320px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+  box-sizing: border-box;
+  z-index: 10;
+  border-right: 1px solid rgba(0, 200, 255, 0.08);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,200,255,0.2) transparent;
+}
+.maps-sidebar::-webkit-scrollbar { width: 4px; }
+.maps-sidebar::-webkit-scrollbar-thumb { background: rgba(0,200,255,0.2); border-radius: 4px; }
+
+.sidebar-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(0,200,255,0.1);
+}
+
+.futuristic-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #00d4ff, #7b57ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.3px;
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.futuristic-input {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  outline: none;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+.futuristic-input::placeholder { color: rgba(255,255,255,0.25); }
+.futuristic-input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.12);
+  background: rgba(0,0,0,0.6);
+}
+
+.futuristic-btn {
+  background: linear-gradient(135deg, #0088ff, #00d4ff);
+  color: #000;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: 0.3px;
+}
+.futuristic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 200, 255, 0.4);
+}
+
+/* Filter section */
+.filters {
+  margin-bottom: 16px;
+}
+.filters h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.filter-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255,255,255,0.6);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.filter-btn:hover {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: rgba(0,212,255,0.4);
+  color: #00d4ff;
+}
+.filter-btn.active {
+  background: rgba(0, 212, 255, 0.18);
+  border-color: #00d4ff;
+  color: #00d4ff;
+  box-shadow: 0 0 10px rgba(0,212,255,0.15);
+}
+
+/* Recommendations list */
+.recommendations-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recommendations-list::-webkit-scrollbar { width: 3px; }
+.recommendations-list::-webkit-scrollbar-thumb { background: rgba(0,200,255,0.15); border-radius: 4px; }
+
+.place-card {
+  background: rgba(0, 212, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 12px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.place-card:hover, .place-card.active {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 16px rgba(0,212,255,0.1);
+}
+.place-card h4 {
+  margin: 0 0 4px 0;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.place-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.type-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  background: rgba(0,212,255,0.1);
+  border-radius: 4px;
+  text-transform: uppercase;
+  color: #00d4ff;
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Map container */
+.maps-container {
+  flex: 1;
+  position: relative;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Leaflet customizations */
+.leaflet-container {
+  background: #0a0f1e;
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(0,212,255,0.1);
+}
+.leaflet-control-zoom a {
+  background: rgba(8,15,35,0.9) !important;
+  border-color: rgba(0,212,255,0.3) !important;
+  color: #00d4ff !important;
+}
+.leaflet-control-zoom a:hover {
+  background: rgba(0,212,255,0.2) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(0,0,0,0.5) !important;
+  color: rgba(255,255,255,0.3) !important;
+  font-size: 0.65rem !important;
+}
+.leaflet-control-attribution a { color: rgba(0,212,255,0.5) !important; }
+
+/* Glowing markers */
+.marker-glow {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--marker-color, #fff);
+  box-shadow: 0 0 8px var(--marker-color, #fff), 0 0 20px var(--marker-color, #fff);
+  animation: markerPulse 2s infinite alternate;
+}
+@keyframes markerPulse {
+  0%  { transform: scale(0.8); opacity: 0.8; }
+  100%{ transform: scale(1.25); opacity: 1; }
+}
+.custom-glow-icon { background: transparent; border: none; }
+
+/* Glass popups */
+.glass-popup .leaflet-popup-content-wrapper {
+  background: rgba(8, 15, 35, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(0, 212, 255, 0.3) !important;
+  color: #e2e8f0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5) !important;
+}
+.glass-popup .leaflet-popup-tip { background: rgba(8,15,35,0.92) !important; }
+.popup-content h4 { margin: 0 0 4px; color: #fff; font-size: 0.95rem; font-weight: 700; }
+.type-badge { margin: 0; font-size: 0.72rem; color: #00d4ff; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+/* Route path */
+.leaflet-interactive.route-path-animation {
+  animation: dashAnim 1.5s linear infinite;
+}
+@keyframes dashAnim {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Right detail panel */
+.maps-detail-panel {
+  position: absolute;
+  top: 80px;
+  right: 40px;
+  width: 280px;
+  background: rgba(8, 15, 35, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  border-radius: 18px;
+  padding: 20px;
+  z-index: 1000;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+.maps-detail-panel h3 { margin: 0 0 4px; color: #fff; font-size: 1rem; font-weight: 700; padding-right: 24px; }
+.close-btn {
+  position: absolute; top: 10px; right: 14px;
+  background: none; border: none; color: rgba(255,255,255,0.5); font-size: 1.4rem; cursor: pointer;
+}
+.close-btn:hover { color: #fff; }
+.detail-type { font-size: 0.72rem; color: #00d4ff; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 14px; }
+.detail-info p { font-size: 0.88rem; margin-bottom: 8px; color: rgba(255,255,255,0.7); }
+.detail-info a { color: #00d4ff; text-decoration: none; }
+.detail-info a:hover { text-decoration: underline; }
+
+/* Loading */
+.map-loader {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: rgba(8,15,35,0.9);
+  padding: 12px 28px; border-radius: 40px;
+  border: 1px solid rgba(0,212,255,0.4);
+  box-shadow: 0 0 24px rgba(0,212,255,0.2);
+  display: flex; align-items: center; gap: 12px; z-index: 2000;
+  color: #00d4ff; font-size: 0.9rem; font-weight: 600;
+}
+.shimmer {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #00d4ff; box-shadow: 0 0 10px #00d4ff;
+  animation: markerPulse 0.8s infinite alternate;
+}
+
+/* Tile switcher / btn-secondary utility */
+.btn-secondary {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: rgba(0,212,255,0.12);
+  border-color: rgba(0,212,255,0.3);
+  color: #00d4ff;
+}
+.btn-secondary.small { padding: 4px 10px; font-size: 0.75rem; }
+
+/* Light mode — don't break dark map */
+body.light .maps-layout { background: #f0f4ff; }
+body.light .maps-sidebar {
+  background: rgba(255,255,255,0.88) !important;
+  border-right: 1px solid rgba(14,165,233,0.15);
+  box-shadow: 4px 0 24px rgba(14,165,233,0.1);
+}
+body.light .futuristic-input { background: rgba(255,255,255,0.9); color: #0f172a; border-color: rgba(14,165,233,0.3); }
+body.light .futuristic-input::placeholder { color: #94a3b8; }
+body.light .place-card h4 { color: #0f172a; }
+body.light .place-card p { color: #64748b; }
+body.light .filter-btn { color: #475569; border-color: rgba(14,165,233,0.2); background: rgba(255,255,255,0.7); }
+body.light .filter-btn.active { color: #fff; }
+body.light .btn-secondary { color: #475569; border-color: rgba(14,165,233,0.2); background: rgba(255,255,255,0.6); }
+body.light .futuristic-title { -webkit-text-fill-color: transparent; }
+
+.mt-4 { margin-top: 1rem; }
+.w-full { width: 100%; }

@@ -1,0 +1,831 @@
+/* ================= LIGHT MODE (BEAUTIFUL SKY & CLOUDS) ================= */
+body.light {
+  background-color: #ffffff !important;
+  /* Top layer: soft translucent cyan/white. Bottom layer: beautiful blue sky with clouds */
+  background-image: 
+    linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.3) 100%),
+    url('../assets/lightmode.png') !important;
+  background-size: cover, cover !important;
+  background-position: center, top center !important;
+  background-attachment: fixed, fixed !important;
+  animation: panClouds 180s linear infinite alternate !important;
+  color: #1e293b !important;
+}
+
+/* Base Glassmorphism Panels */
+body.light .glass,
+body.light .glass-premium,
+body.light .day-card,
+body.light .map-preview,
+body.light .feature-card,
+body.light .suggested-places article,
+body.light .travel-rules div,
+body.light .login-panel .glass-premium,
+body.light .settings-dropdown,
+body.light .notifications-dropdown,
+body.light .travel-chat-panel,
+body.light .modal-content {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 0 20px rgba(0, 217, 255, 0.08) !important;
+  border-radius: 28px !important;
+  color: #071B34 !important;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+}
+
+body.light .glass:hover, 
+body.light .glass-premium:hover, 
+body.light .day-card:hover, 
+body.light .feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Navbar specific */
+body.light .navbar, body.light .glass-nav {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+}
+
+body.light .nav-item { color: #071B34 !important; }
+body.light .nav-item:hover, body.light .nav-item.active { color: #3FA9FF !important; font-weight: bold; background: rgba(255,255,255,0.15); }
+
+/* Typography */
+body.light h1, body.light h2, body.light h3, body.light h4, body.light h5, body.light .brand-text {
+  color: #0f172a !important;
+}
+
+body.light p, body.light span, body.light label, body.light div {
+  color: #334155 !important;
+}
+
+body.light strong, body.light b {
+  color: #0f172a !important;
+}
+
+/* Specific text color overrides for vibrant elements */
+body.light .text-gradient, 
+body.light .genie-kicker, 
+body.light .cinematic-subtitle {
+  background: linear-gradient(90deg, #00D9FF, #3FA9FF) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+}
+
+body.light h2[style*="color: '#00d4ff'"], 
+body.light h2[style*="color: rgb(0, 212, 255)"] {
+  color: #2563eb !important;
+}
+
+/* Form Elements */
+body.light input, body.light textarea, body.light select {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #071B34 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+body.light input:focus, body.light textarea:focus, body.light select:focus {
+  box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.18) !important;
+  border-color: #3FA9FF !important;
+}
+
+body.light input::placeholder, body.light textarea::placeholder {
+  color: #0F2747 !important;
+  opacity: 0.6;
+}
+
+/* Buttons */
+body.light .btn-glow, body.light .btn-glow-premium {
+  background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important;
+  box-shadow: 0 8px 25px rgba(0, 217, 255, 0.3) !important;
+  color: white !important;
+  border: none !important;
+  transition: all 0.3s ease !important;
+}
+
+body.light .btn-glow span, body.light .btn-glow-premium span, body.light .btn-glow p, body.light .btn-glow-premium p {
+  color: white !important;
+}
+
+body.light .btn-glow:hover, body.light .btn-glow-premium:hover {
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.55), 0 0 50px rgba(63, 169, 255, 0.35) !important;
+  transform: translateY(-2px) scale(1.02);
+}
+
+body.light .icon-btn { color: #1e293b !important; }
+
+body.light .btn-secondary, body.light .social-btn, body.light .btn-cancel {
+  background: rgba(255,255,255,0.15) !important;
+  color: #071B34 !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+}
+
+body.light .btn-secondary:hover, body.light .social-btn:hover {
+  background: rgba(255,255,255,0.3) !important;
+  border-color: rgba(0, 217, 255, 0.45) !important;
+}
+
+/* Settings & Dropdowns */
+body.light .settings-dropdown,
+body.light .notifications-dropdown {
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+body.light .settings-title { border-bottom: 1px solid rgba(0,0,0,0.1) !important; }
+body.light .settings-action-btn { background: transparent !important; color: #1e293b !important; border: 1px solid rgba(0,0,0,0.05) !important; }
+body.light .settings-action-btn:hover { background: rgba(0,0,0,0.05) !important; }
+
+/* Modals & Overlays */
+body.light .modal-overlay { background: rgba(0, 0, 0, 0.2) !important; backdrop-filter: blur(12px) !important; }
+body.light .video-overlay { display: none !important; }
+
+/* Planner / Maps specific */
+body.light .mini-weather, body.light .feature-advice span, body.light .highlight-row span, body.light .place-chips button, body.light .feature-picker button {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(0,0,0,0.1) !important;
+  color: #1e293b !important;
+}
+
+body.light .temperature-pill { background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important; color: white !important; }
+body.light .temperature-pill * { color: white !important; }
+
+body.light .user-level-badge { background: rgba(0, 217, 255, 0.15) !important; border: 1px solid rgba(0, 217, 255, 0.3) !important; color: #00D9FF !important; }
+body.light .login-visuals { border-right: 1px solid rgba(0,0,0,0.1) !important; }
+
+/* Hide space layers */
+body.light .stars-layer, body.light .nebula-layer { display: none !important; }
+body.light .aurora-particles {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+
+@keyframes panClouds {
+  0% { background-position: center, 0% 50%; }
+  50% { background-position: center, 100% 50%; }
+  100% { background-position: center, 0% 50%; }
+}
+
+/* Home overrides */
+body.light .genie-card { background: rgba(255, 255, 255, 0.8) !important; border: 1px solid rgba(255,255,255,0.9) !important; }
+body.light .hero-title-main {
+  background: linear-gradient(135deg, #1e3a8a 20%, #3b82f6 50%, #1e3a8a 80%) !important;
+  -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; filter: drop-shadow(0 0 5px rgba(255,255,255,0.8)) !important;
+}
+body.light .hero-title-brand {
+  background: linear-gradient(to right, #2563eb, #0ea5e9, #0284c7, #2563eb) !important;
+  -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; filter: drop-shadow(0 0 10px rgba(255,255,255,0.8)) !important;
+}
+
+/* Chat Overrides */
+body.light .travel-chat-header { border-bottom: 1px solid rgba(0,0,0,0.1) !important; }
+body.light .travel-chat-form { border-top: 1px solid rgba(0,0,0,0.1) !important; }
+body.light .chat-assistant { background: rgba(0,0,0,0.05) !important; color: #1e293b !important; }
+body.light .chat-user { background: #3b82f6 !important; color: white !important; }
+body.light .chat-user * { color: white !important; }
+
+/* Universal Button Rhythm (Light Mode) */
+body.light button:not([class*="btn"]):not([class*="nav"]):not([class*="icon"]):not([class*="eye"]):not([class*="picker"]):not([class*="chip"]):not([class*="tab"]):not([class*="close"]):not(.creepy-orb-button) {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: #071B34 !important;
+  border: 1px solid rgba(0, 217, 255, 0.4) !important;
+  padding: 10px 20px !important;
+  border-radius: 12px !important;
+  font-weight: 500 !important;
+}
+
+body.light button:not([class*="btn"]):not([class*="nav"]):not([class*="icon"]):not([class*="eye"]):not([class*="picker"]):not([class*="chip"]):not([class*="tab"]):not([class*="close"]):not(.creepy-orb-button):hover {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: #3FA9FF !important;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.4) !important;
+  transform: translateY(-2px);
+}
+
+/* ================= FOOD PAGE OVERRIDES ================= */
+body.light .food-hero {
+  background: linear-gradient(135deg, rgba(0,217,255,0.12), rgba(63,169,255,0.12)) !important;
+  border: 1px solid rgba(0,217,255,0.25) !important;
+}
+body.light .food-hero .eyebrow { color: #00D9FF !important; }
+body.light .food-hero h1 {
+  background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body.light .food-search-bar input:focus { border-color: #00D9FF !important; }
+body.light .food-search-bar button {
+  background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important;
+}
+body.light .food-section-title .accent { color: #00D9FF !important; }
+body.light .food-filter-btn:hover { border-color: rgba(0,217,255,0.5) !important; }
+body.light .food-filter-btn.active {
+  background: linear-gradient(135deg, rgba(0,217,255,0.2), rgba(63,169,255,0.2)) !important;
+  border-color: #00D9FF !important;
+  color: #00D9FF !important;
+}
+body.light .food-card:hover {
+  box-shadow: 0 20px 50px rgba(0,217,255,0.15) !important;
+  border-color: rgba(0,217,255,0.35) !important;
+}
+body.light .food-card-body .cuisine-tag { color: #00D9FF !important; }
+body.light .food-action-btn.primary { background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important; color: white !important; }
+body.light .delivery-section {
+  background: linear-gradient(135deg, rgba(0,217,255,0.07), rgba(63,169,255,0.07)) !important;
+  border: 1px solid rgba(0,217,255,0.2) !important;
+}
+body.light .delivery-app-card:hover .open-btn {
+  background: rgba(0,217,255,0.2) !important;
+  border-color: #00D9FF !important;
+  color: #00D9FF !important;
+}
+body.light .food-trail-section {
+  background: rgba(0,217,255,0.05) !important;
+  border: 1px solid rgba(0,217,255,0.25) !important;
+}
+body.light .food-hero p.sub, body.light .food-card-body p, body.light .food-card-meta, body.light .delivery-section-header p, body.light .delivery-app-card p, body.light .trail-card p {
+  color: #334155 !important;
+}
+body.light .food-card-body h3, body.light .food-section-title, body.light .delivery-section-header h2, body.light .delivery-app-card h4, body.light .trail-card h4 {
+  color: #071B34 !important;
+}
+
+/* ================= PLANNER ITINERARY OVERRIDES ================= */
+body.light .wizard-container {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid rgba(0, 180, 255, 0.3) !important;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1) !important;
+  backdrop-filter: blur(40px) !important;
+  -webkit-backdrop-filter: blur(40px) !important;
+}
+
+body.light .wizard-header {
+  background: linear-gradient(135deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.0) 100%) !important;
+  border-right-color: rgba(0, 180, 255, 0.2) !important;
+}
+
+body.light .wizard-title {
+  color: #071B34 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: #071B34 !important;
+}
+
+body.light .wish-highlight {
+  color: #0ea5e9 !important;
+  -webkit-text-fill-color: #0ea5e9 !important;
+}
+
+body.light .wizard-eyebrow {
+  background: rgba(0, 217, 255, 0.15) !important;
+  color: #0088AA !important;
+}
+
+body.light .step-item {
+  color: #64748b !important;
+}
+
+body.light .step-item.active {
+  color: #0ea5e9 !important;
+}
+
+body.light .step-item.active::before {
+  background: #0ea5e9 !important;
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.5) !important;
+}
+
+body.light .step-item.completed {
+  color: #0ea5e9 !important;
+  opacity: 0.6 !important;
+}
+
+body.light .wizard-card {
+  background: transparent !important;
+}
+
+body.light .card-header-title {
+  color: #071B34 !important;
+}
+
+body.light .planner-input.large-input, 
+body.light .input-group input, 
+body.light .input-group select {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #071B34 !important;
+  border: 1px solid rgba(0, 180, 255, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light .planner-input.large-input::placeholder,
+body.light .input-group input::placeholder {
+  color: rgba(7, 27, 52, 0.4) !important;
+}
+
+body.light .add-country-btn {
+  background: rgba(0, 217, 255, 0.1) !important;
+  color: #0088AA !important;
+  border: 1px dashed rgba(0, 217, 255, 0.4) !important;
+}
+
+body.light .add-country-btn:hover {
+  background: rgba(0, 217, 255, 0.15) !important;
+  border-style: solid !important;
+}
+
+body.light .input-group label {
+  color: #64748b !important;
+}
+
+body.light .destination-input, body.light .feature-selector, body.light .mood-selector {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(0, 180, 255, 0.3) !important;
+  color: #0f172a !important;
+}
+body.light .feature-item, body.light .mood-option {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #334155 !important;
+}
+body.light .feature-item:hover, body.light .mood-option:hover {
+  background: rgba(0, 217, 255, 0.1) !important;
+  border-color: #00D9FF !important;
+}
+body.light .feature-item.selected, body.light .mood-option.selected {
+  background: rgba(0, 217, 255, 0.2) !important;
+  border-color: #00D9FF !important;
+  color: #0088AA !important;
+}
+body.light .pace-options .pace-btn, body.light .budget-options .budget-btn {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #334155 !important;
+}
+body.light .pace-options .pace-btn:hover, body.light .budget-options .budget-btn:hover {
+  background: rgba(0, 217, 255, 0.1) !important;
+  border-color: #00D9FF !important;
+}
+body.light .pace-options .pace-btn.active, body.light .budget-options .budget-btn.active {
+  background: #00D9FF !important;
+  color: #fff !important;
+  border-color: #00D9FF !important;
+}
+body.light .pace-options .pace-btn.active *, body.light .budget-options .budget-btn.active * {
+  color: #fff !important;
+}
+
+body.light .drag-handle {
+  color: #334155 !important;
+}
+body.light .place-description {
+  color: #334155 !important;
+}
+body.light .place-tip {
+  background: rgba(0, 217, 255, 0.08) !important;
+  border-left: 3px solid #00D9FF !important;
+}
+body.light .place-tip span {
+  color: #0088AA !important;
+}
+body.light .route-info {
+  background: rgba(0, 217, 255, 0.05) !important;
+  border: 1px solid rgba(0, 217, 255, 0.2) !important;
+  color: #334155 !important;
+}
+body.light .route-info strong {
+  color: #00D9FF !important;
+}
+body.light .meal-suggestion {
+  background: rgba(0, 217, 255, 0.05) !important;
+  border: 1px solid rgba(0, 217, 255, 0.2) !important;
+  color: #334155 !important;
+}
+body.light .meal-suggestion strong {
+  color: #00D9FF !important;
+}
+body.light .estimated-cost {
+  background: rgba(63, 169, 255, 0.08) !important;
+  border: 1px solid rgba(63, 169, 255, 0.2) !important;
+  color: #0088AA !important;
+}
+
+/* ================= TRAVEL VAULT OVERRIDES ================= */
+body.light .selected-file-name {
+  color: #00D9FF !important;
+}
+body.light .scanner-line-ocr {
+  background: #f59e0b !important;
+  box-shadow: 0 0 10px #f59e0b !important;
+}
+body.light .ocr-text {
+  color: #f59e0b !important;
+}
+body.light .pulse-ocr {
+  border-color: #f59e0b !important;
+}
+body.light .doc-card, body.light .family-member-card {
+  border: 1px solid rgba(0, 217, 255, 0.3) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+body.light .doc-card:hover, body.light .family-member-card:hover {
+  border-color: #00D9FF !important;
+  box-shadow: 0 5px 20px rgba(0, 217, 255, 0.15) !important;
+}
+body.light .doc-icon-wrapper {
+  background: rgba(0, 217, 255, 0.1) !important;
+  color: #00D9FF !important;
+}
+body.light .member-avatar {
+  border: 2px solid #00D9FF !important;
+}
+body.light .add-family-btn {
+  border: 2px dashed rgba(0, 217, 255, 0.3) !important;
+  color: #071B34 !important;
+}
+body.light .add-family-btn:hover {
+  border-color: #00D9FF !important;
+  color: #00D9FF !important;
+}
+
+/* ================= WEATHER PAGE OVERRIDES ================= */
+body.light .packing-intelligence {
+  border: 1px solid rgba(0, 217, 255, 0.3) !important;
+}
+body.light .genie-packing-title {
+  color: #00D9FF !important;
+}
+body.light .weather-alerts-sub {
+  color: #334155 !important;
+}
+body.light .temp-bar {
+  background: rgba(0, 217, 255, 0.4) !important;
+}
+body.light .temp-bar.hot {
+  background: linear-gradient(135deg, #00D9FF, #3FA9FF) !important;
+}
+body.light .chart-months {
+  color: #334155 !important;
+}
+
+/* ===== HOME: GENIE SPEECH BUBBLE ===== */
+body.light .glass-bubble {
+  background: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(0,180,255,0.35) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
+}
+body.light .glass-bubble p,
+body.light .glass-bubble span {
+  color: #071B34 !important;
+  -webkit-text-fill-color: #071B34 !important;
+}
+body.light .cursor-blink { color: #3FA9FF !important; }
+body.light .genie-card h2 { color: #0f172a !important; }
+body.light .genie-card p { color: #334155 !important; }
+body.light .counter-text { color: #0088AA !important; }
+body.light .mood-cta { color: #334155 !important; }
+body.light .footer-card-content strong { color: #0f172a !important; }
+body.light .footer-card-content p { color: #475569 !important; }
+body.light .footer-copyright p { color: #64748b !important; }
+
+/* ===== MY TRIPS CARD FIX ===== */
+body.light .trips-hero {
+  background: rgba(255,255,255,0.75) !important;
+  border: 1px solid rgba(255,255,255,0.9) !important;
+}
+body.light .trips-hero h1 {
+  background: linear-gradient(90deg,#1e3a8a,#3b82f6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body.light .trips-hero p { color: #334155 !important; }
+body.light .trips-hero .eyebrow { color: #0088AA !important; }
+body.light .trip-card {
+  background: rgba(255,255,255,0.88) !important;
+  border: 1px solid rgba(0,180,255,0.25) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08) !important;
+}
+body.light .trip-card:hover {
+  box-shadow: 0 16px 48px rgba(0,180,255,0.2) !important;
+  border-color: rgba(0,180,255,0.5) !important;
+}
+body.light .trip-summary p { color: #334155 !important; }
+body.light .trip-summary strong { color: #0f172a !important; }
+body.light .trip-route-snippet { color: #475569 !important; }
+body.light .trip-actions { border-top: 1px solid rgba(0,0,0,0.08) !important; }
+body.light .trip-destination-badge { background: rgba(0,0,0,0.55) !important; color: #fff !important; }
+body.light .delete-trip-btn { background: rgba(239,68,68,0.1) !important; color: #dc2626 !important; border-color: rgba(239,68,68,0.3) !important; }
+body.light .empty-trips h2 { color: #0f172a !important; }
+body.light .empty-trips p { color: #475569 !important; }
+
+/* ===== TRAVEL VAULT LIGHT MODE ===== */
+body.light .vault-hero,
+body.light .vault-sidebar,
+body.light .vault-content {
+  background: rgba(255,255,255,0.78) !important;
+  border: 1px solid rgba(255,255,255,0.9) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08) !important;
+}
+body.light .vault-header-text h1 {
+  background: linear-gradient(90deg,#1e3a8a,#3b82f6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+body.light .vault-header-text p { color: #334155 !important; }
+body.light .vault-sidebar h3 { color: #0f172a !important; border-color: rgba(0,0,0,0.1) !important; }
+body.light .profile-name { color: #0f172a !important; }
+body.light .profile-role { color: #475569 !important; }
+body.light .profile-icon { background: rgba(0,180,255,0.12) !important; }
+body.light .profile-item:hover, body.light .profile-item.active {
+  background: rgba(0,180,255,0.12) !important;
+  border-color: rgba(0,180,255,0.35) !important;
+}
+body.light .vault-tab { color: #475569 !important; }
+body.light .vault-tab:hover, body.light .vault-tab.active {
+  color: #0f172a !important;
+  background: rgba(0,180,255,0.12) !important;
+}
+body.light .vault-tabs { border-color: rgba(0,0,0,0.1) !important; }
+body.light .vault-search-bar {
+  background: rgba(255,255,255,0.6) !important;
+  border: 1px solid rgba(0,180,255,0.25) !important;
+}
+body.light .cat-chip {
+  background: rgba(255,255,255,0.65) !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  color: #334155 !important;
+}
+body.light .cat-chip:hover, body.light .cat-chip.active {
+  background: rgba(0,180,255,0.15) !important;
+  border-color: #3FA9FF !important;
+  color: #0f172a !important;
+}
+body.light .document-card {
+  background: rgba(255,255,255,0.75) !important;
+  border: 1px solid rgba(0,180,255,0.2) !important;
+}
+body.light .document-card:hover {
+  background: rgba(255,255,255,0.95) !important;
+  border-color: rgba(0,180,255,0.5) !important;
+  box-shadow: 0 10px 30px rgba(0,180,255,0.15) !important;
+}
+body.light .doc-info h4 { color: #0f172a !important; }
+body.light .doc-owner-label { color: #0088AA !important; }
+body.light .doc-details-text { color: #475569 !important; }
+body.light .doc-category-tag { color: #0088AA !important; background: rgba(0,180,255,0.1) !important; }
+body.light .add-new-doc { border-color: rgba(0,180,255,0.4) !important; }
+body.light .add-icon { color: #3FA9FF !important; }
+body.light .add-new-doc p { color: #0088AA !important; }
+body.light .no-docs-placeholder p { color: #475569 !important; }
+body.light .security-badge { background: rgba(0,180,255,0.06) !important; border-color: rgba(0,180,255,0.15) !important; }
+body.light .security-badge p { color: #334155 !important; }
+
+/* ===== MUSIC PAGE LIGHT MODE ===== */
+body.light .music-hero {
+  background: rgba(255,255,255,0.8) !important;
+  border: 1px solid rgba(255,255,255,0.9) !important;
+}
+body.light .music-hero h1 { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+body.light .music-hero h3 { color: #0088AA !important; -webkit-text-fill-color: #0088AA !important; }
+body.light .music-hero p { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+body.light .music-card h4 { color: #0f172a !important; }
+body.light .music-card p { color: #475569 !important; }
+body.light .music-results h3 { color: #0f172a !important; }
+body.light .music-library h3 { color: #0088AA !important; -webkit-text-fill-color: #0088AA !important; }
+body.light .empty-music-state p { color: #475569 !important; }
+
+/* ===== FOOD FILTER TABS LIGHT MODE ===== */
+body.light .food-filter-btn {
+  background: rgba(255,255,255,0.7) !important;
+  color: #334155 !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  font-weight: 600 !important;
+}
+body.light .food-filter-btn:hover {
+  background: rgba(255,255,255,0.9) !important;
+  color: #0f172a !important;
+  border-color: rgba(0,180,255,0.4) !important;
+}
+body.light .food-filter-btn.active {
+  background: linear-gradient(135deg, rgba(0,217,255,0.18), rgba(63,169,255,0.18)) !important;
+  border-color: #3FA9FF !important;
+  color: #005f8f !important;
+  font-weight: 700 !important;
+}
+body.light .food-stat-pill {
+  background: rgba(255,255,255,0.7) !important;
+  border-color: rgba(0,0,0,0.1) !important;
+  color: #334155 !important;
+}
+
+/* ═══════════════════════════════════════════════════════
+   NEW HOME PAGE — prevent global overrides from bleeding in
+═══════════════════════════════════════════════════════ */
+
+/* Root container — transparent background (bg image handles it) */
+body.light .home-root { background: transparent !important; }
+body.light .home-bg-image { /* no override needed */ }
+
+/* Info card — keep it white glass */
+body.light .info-card-light {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 8px 32px rgba(14,165,233,0.18), 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+/* Card text colors */
+body.light .card-headline-light { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+body.light .card-kicker { color: #0ea5e9 !important; -webkit-text-fill-color: #0ea5e9 !important; }
+body.light .card-body-light { color: #475569 !important; -webkit-text-fill-color: #475569 !important; }
+body.light .stat-number { color: #0ea5e9 !important; -webkit-text-fill-color: #0ea5e9 !important; }
+body.light .stat-sub { color: #64748b !important; -webkit-text-fill-color: #64748b !important; }
+
+/* Plan button light — keep blue */
+body.light .plan-btn-light {
+  background: linear-gradient(90deg, #1d4ed8 0%, #0ea5e9 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 8px 28px rgba(14,165,233,0.45) !important;
+}
+
+/* Avatar */
+body.light .avatar-label-light { color: #475569 !important; -webkit-text-fill-color: #475569 !important; }
+
+/* Hero center */
+body.light .pre-title-light { color: #1e3a5f !important; -webkit-text-fill-color: #1e3a5f !important; }
+body.light .hero-brand { -webkit-text-fill-color: transparent !important; }
+body.light .brand-light {
+  background-image: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 35%, #6366f1 65%, #1d4ed8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 4px 24px rgba(14,165,233,0.45)) !important;
+}
+body.light .subtitle-light { color: #1e3a5f !important; -webkit-text-fill-color: #1e3a5f !important; }
+body.light .mood-link-light { color: #334155 !important; -webkit-text-fill-color: #334155 !important; }
+body.light .chevron-light { color: rgba(30,58,95,0.55) !important; -webkit-text-fill-color: rgba(30,58,95,0.55) !important; }
+
+/* Start button — always orange */
+body.light .start-btn {
+  background: linear-gradient(90deg, #f97316 0%, #f59e0b 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 10px 40px rgba(249,115,22,0.45) !important;
+}
+body.light .start-btn span, body.light .start-btn p { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+
+/* Speech bubble */
+body.light .bubble-light {
+  background: rgba(255,255,255,0.88) !important;
+  border: 1px solid rgba(255,255,255,0.95) !important;
+}
+body.light .bubble-text-light { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+body.light .cursor-blink { color: #0ea5e9 !important; -webkit-text-fill-color: #0ea5e9 !important; }
+body.light .bdot { background: #0ea5e9 !important; }
+
+/* Footer */
+body.light .feat-card-light {
+  background: rgba(255,255,255,0.55) !important;
+  border: 1px solid rgba(255,255,255,0.75) !important;
+}
+body.light .feat-title-light { color: #0f172a !important; -webkit-text-fill-color: #0f172a !important; }
+body.light .feat-desc-light { color: #475569 !important; -webkit-text-fill-color: #475569 !important; }
+body.light .copyright-light { color: rgba(30,58,95,0.45) !important; -webkit-text-fill-color: rgba(30,58,95,0.45) !important; }
+
+/* Stat pill */
+body.light .stat-pill-light {
+  background: rgba(14,165,233,0.1) !important;
+  border: 1px solid rgba(14,165,233,0.22) !important;
+}
+
+/* Genie ring */
+body.light .ring-light {
+  background: radial-gradient(ellipse, rgba(14,165,233,0.55) 0%, transparent 70%) !important;
+  box-shadow: 0 0 30px rgba(14,165,233,0.5) !important;
+}
+
+/* Divider */
+body.light .divider-light {
+  background: linear-gradient(90deg, transparent 0%, rgba(14,165,233,0.5) 25%, rgba(14,165,233,0.9) 50%, rgba(14,165,233,0.5) 75%, transparent 100%) !important;
+}
+
+/* ================= HOME HERO IMPROVEMENTS ================= */
+body.light .hpg-hero {
+  background: transparent !important;
+}
+
+
+body.light .lcard {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  box-shadow: 0 30px 80px rgba(0, 143, 255, 0.1), 0 10px 20px rgba(0, 0, 0, 0.03) !important;
+}
+
+body.light .lcard:hover {
+  background: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 40px 100px rgba(0, 143, 255, 0.15), 0 15px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.light .hbrand-lt {
+  background-image: linear-gradient(135deg, #071B34 0%, #1d4ed8 40%, #0ea5e9 70%, #071B34 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 10px 40px rgba(14, 165, 233, 0.25) !important;
+  filter: drop-shadow(0 4px 12px rgba(7, 27, 52, 0.15)) !important;
+}
+
+body.light .hstart {
+  background: linear-gradient(90deg, #14B8FF 0%, #008FFF 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 10px 35px rgba(0, 143, 255, 0.4), 0 4px 12px rgba(0, 180, 255, 0.25) !important;
+  border: none !important;
+}
+
+body.light .hstart:hover {
+  background: linear-gradient(90deg, #35c4ff 0%, #0099ff 100%) !important;
+  box-shadow: 0 15px 45px rgba(0, 143, 255, 0.55), 0 6px 18px rgba(0, 180, 255, 0.3) !important;
+}
+
+
+body.light .htop-lt {
+  color: #071B34 !important;
+  -webkit-text-fill-color: #071B34 !important;
+  opacity: 0.85 !important;
+}
+
+body.light .hsub-lt {
+  color: #071B34 !important;
+  -webkit-text-fill-color: #071B34 !important;
+  letter-spacing: 5px !important;
+}
+
+body.light .hmood-lt {
+  color: #1e40af !important;
+  -webkit-text-fill-color: #1e40af !important;
+  border-bottom-color: rgba(30, 64, 175, 0.3) !important;
+}
+
+
+body.light .hdiv-lt {
+  background: linear-gradient(90deg, transparent, rgba(0, 143, 255, 0.6) 50%, transparent) !important;
+}
+
+/* Step 3 Planner Fixes (Visibility) */
+body.light .pace-label, body.light .budget-label {
+  color: #071B34 !important;
+  font-weight: 800 !important;
+  font-size: 1.1rem !important;
+}
+
+body.light .option-btn {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid rgba(0, 143, 255, 0.2) !important;
+  color: #071B34 !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+}
+
+body.light .option-btn:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: #0ea5e9 !important;
+  transform: translateY(-2px) !important;
+}
+
+body.light .option-btn.active {
+  background: linear-gradient(135deg, #ff8a00, #ff5e00) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 25px rgba(255, 94, 0, 0.4) !important;
+}
+
+/* Navbar Plan Trip Button - Rounded */
+body.light .plan-trip-nav-btn {
+  border-radius: 50px !important;
+  padding: 10px 24px !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #14B8FF, #008FFF) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(0, 143, 255, 0.3) !important;
+}
+
+body.dark .plan-trip-nav-btn {
+  border-radius: 50px !important;
+  padding: 10px 24px !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #ff8a00, #ff5e00) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 24px rgba(255, 94, 0, 0.3) !important;
+}
+
+/* Planner Continue Button - Light Mode */
+body.light .wizard-btn-continue {
+  background: linear-gradient(90deg, #2b60d2, #1a4ab0) !important;
+  box-shadow: 0 10px 35px rgba(43, 96, 210, 0.45) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+body.light .wizard-btn-continue:hover {
+  background: linear-gradient(90deg, #3d71e1, #2b60d2) !important;
+  box-shadow: 0 15px 45px rgba(43, 96, 210, 0.55) !important;
+}
+
